@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pop Quiz: Coordinating Conjunctions (FANBOYS)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Crimson Text', 'Times New Roman', Times, serif;
+            background-color: #f0f7ff;
+            color: #1e3a8a;
+        }
+
+        .quiz-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 5px solid #bfdbfe;
+        }
+
+        .timer {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1d4ed8;
+            background-color: #dbeafe;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            border: 2px solid #93c5fd;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-card {
+            background-color: #eff6ff;
+            border-left: 5px solid #60a5fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .option-label {
+            display: block;
+            background-color: #ffffff;
+            padding: 1rem;
+            border: 2px solid #dbeafe;
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .option-label:hover {
+            border-color: #3b82f6;
+            background-color: #f0f7ff;
+        }
+
+        input[type="radio"]:checked + .option-label {
+            background-color: #dbeafe;
+            border-color: #3b82f6;
+            font-weight: 600;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+        }
+        
+        input[type="radio"] {
+            display: none;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #3b82f6, #60a5fa);
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 700;
+            padding: 0.8rem 2rem;
+            border-radius: 9999px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #93c5fd;
+            color: #1e40af;
+        }
+
+        .matching-select {
+            padding: 0.75rem;
+            border-radius: 8px;
+            border: 2px solid #dbeafe;
+            width: 100%;
+            background-color: white;
+        }
+        
+        .report-card {
+             background-color: #ffffff;
+             border: 5px solid #60a5fa;
+             border-radius: 20px;
+             padding: 2.5rem;
+             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="p-4">
+
+    <div id="quiz-container" class="quiz-container">
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row justify-between items-center mb-8">
+            <div>
+                <h1 class="text-4xl font-bold text-blue-800">FANBOYS Pop Quiz</h1>
+                <p class="text-lg text-blue-600">แบบทดสอบเรื่องคำสันธาน FANBOYS</p>
+            </div>
+            <div id="timer-container" class="timer mt-4 sm:mt-0">
+                <span id="time">15:00</span>
+            </div>
+        </div>
+
+        <form id="quiz-form">
+            <!-- Section 1: Facts/Knowledge -->
+            <div class="mb-8">
+                <h2 class="section-title">Part 1: Facts / ตอนที่ 1: ความรู้ทั่วไป (5 Questions)</h2>
+                <!-- Q1 -->
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">1. What is the main purpose of FANBOYS conjunctions? <br/>(หน้าที่หลักของคำสันธาน FANBOYS คืออะไร)</p>
+                    <input type="radio" name="q1" id="q1a1" value="a"><label for="q1a1" class="option-label">To start a new sentence (เพื่อขึ้นต้นประโยคใหม่)</label>
+                    <input type="radio" name="q1" id="q1a2" value="b"><label for="q1a2" class="option-label">To connect words, phrases, or clauses of equal importance (เพื่อเชื่อมคำ วลี หรือประโยคที่มีความสำคัญเท่ากัน)</label>
+                    <input type="radio" name="q1" id="q1a3" value="c"><label for="q1a3" class="option-label">To describe nouns (เพื่อขยายคำนาม)</label>
+                </div>
+                 <!-- Q2 -->
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">2. Which FANBOYS conjunction is used to show a reason or cause? <br/>(คำสันธาน FANBOYS ใดใช้เพื่อแสดงเหตุผล)</p>
+                    <input type="radio" name="q2" id="q2a1" value="a"><label for="q2a1" class="option-label">SO</label>
+                    <input type="radio" name="q2" id="q2a2" value="b"><label for="q2a2" class="option-label">YET</label>
+                    <input type="radio" name="q2" id="q2a3" value="c"><label for="q2a3" class="option-label">FOR</label>
+                </div>
+                <!-- Q3 -->
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">3. Which FANBOYS conjunction adds one idea to another? <br/>(คำสันธาน FANBOYS ใดใช้เพื่อเพิ่มเติมความคิด)</p>
+                    <input type="radio" name="q3" id="q3a1" value="a"><label for="q3a1" class="option-label">AND</label>
+                    <input type="radio" name="q3" id="q3a2" value="b"><label for="q3a2" class="option-label">BUT</label>
+                    <input type="radio" name="q3" id="q3a3" value="c"><label for="q3a3" class="option-label">OR</label>
+                </div>
+                <!-- Q4 -->
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">4. "I wanted to go, ___ I was too tired." Which word shows contrast? <br/>("ฉันอยากไป, ___ ฉันเหนื่อยเกินไป" คำใดแสดงความขัดแย้ง)</p>
+                    <input type="radio" name="q4" id="q4a1" value="a"><label for="q4a1" class="option-label">SO</label>
+                    <input type="radio" name="q4" id="q4a2" value="b"><label for="q4a2" class="option-label">BUT</label>
+                    <input type="radio" name="q4" id="q4a3" value="c"><label for="q4a3" class="option-label">FOR</label>
+                </div>
+                <!-- Q5 -->
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">5. Which word offers a choice? <br/>(คำใดใช้เสนอทางเลือก)</p>
+                    <input type="radio" name="q5" id="q5a1" value="a"><label for="q5a1" class="option-label">NOR</label>
+                    <input type="radio" name="q5" id="q5a2" value="b"><label for="q5a2" class="option-label">AND</label>
+                    <input type="radio" name="q5" id="q5a3" value="c"><label for="q5a3" class="option-label">OR</label>
+                </div>
+            </div>
+
+            <!-- Section 2: True/False -->
+            <div class="mb-8">
+                <h2 class="section-title">Part 2: True or False / ตอนที่ 2: จริงหรือเท็จ (5 Questions)</h2>
+                <!-- Q6 -->
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">6. The word 'SO' is used to offer a choice. <br/>(คำว่า 'SO' ใช้เพื่อเสนอทางเลือก)</p>
+                    <input type="radio" name="q6" id="q6a1" value="true"><label for="q6a1" class="option-label">True (จริง)</label>
+                    <input type="radio" name="q6" id="q6a2" value="false"><label for="q6a2" class="option-label">False (เท็จ)</label>
+                </div>
+                <!-- Q7 -->
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">7. The word 'YET' shows an unexpected contrast. <br/>(คำว่า 'YET' แสดงความขัดแย้งที่ไม่คาดคิด)</p>
+                    <input type="radio" name="q7" id="q7a1" value="true"><label for="q7a1" class="option-label">True (จริง)</label>
+                    <input type="radio" name="q7" id="q7a2" value="false"><label for="q7a2" class="option-label">False (เท็จ)</label>
+                </div>
+                <!-- Q8 -->
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">8. The word 'NOR' is used to connect two positive alternatives. <br/>(คำว่า 'NOR' ใช้เชื่อมทางเลือกที่เป็นบวกสองอย่าง)</p>
+                    <input type="radio" name="q8" id="q8a1" value="true"><label for="q8a1" class="option-label">True (จริง)</label>
+                    <input type="radio" name="q8" id="q8a2" value="false"><label for="q8a2" class="option-label">False (เท็จ)</label>
+                </div>
+                <!-- Q9 -->
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">9. FANBOYS can connect a word and a clause of different importance. <br/>(FANBOYS สามารถเชื่อมคำและประโยคที่มีความสำคัญไม่เท่ากันได้)</p>
+                    <input type="radio" name="q9" id="q9a1" value="true"><label for="q9a1" class="option-label">True (จริง)</label>
+                    <input type="radio" name="q9" id="q9a2" value="false"><label for="q9a2" class="option-label">False (เท็จ)</label>
+                </div>
+                <!-- Q10 -->
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">10. "I brought an umbrella, for it looked like rain." In this sentence, 'for' means 'because'. <br/>("ฉันนำร่มมา, เพราะดูเหมือนฝนจะตก" ในประโยคนี้ 'for' หมายถึง 'เพราะว่า')</p>
+                    <input type="radio" name="q10" id="q10a1" value="true"><label for="q10a1" class="option-label">True (จริง)</label>
+                    <input type="radio" name="q10" id="q10a2" value="false"><label for="q10a2" class="option-label">False (เท็จ)</label>
+                </div>
+            </div>
+
+            <!-- Section 3: Matching -->
+             <div class="mb-8">
+                <h2 class="section-title">Part 3: Matching / ตอนที่ 3: จับคู่ (5 Questions)</h2>
+                <div class="question-card">
+                     <p class="text-lg font-semibold mb-3">Match each FANBOYS conjunction with its correct function. <br/>(จับคู่คำสันธาน FANBOYS กับหน้าที่ที่ถูกต้อง)</p>
+                     <div class="space-y-4">
+                        <!-- Q11 -->
+                        <div class="grid grid-cols-2 items-center gap-4">
+                            <label for="q11" class="font-semibold text-lg">11. FOR</label>
+                            <select id="q11" name="q11" class="matching-select">
+                                <option value="">Select function...</option>
+                                <option value="a">Adds one idea to another (เชื่อมความคิดเพิ่มเติม)</option>
+                                <option value="b">Shows a reason or cause (เพราะว่า / เพื่อเหตุผล)</option>
+                                <option value="c">Offers a choice (เสนอทางเลือก)</option>
+                            </select>
+                        </div>
+                        <!-- Q12 -->
+                        <div class="grid grid-cols-2 items-center gap-4">
+                            <label for="q12" class="font-semibold text-lg">12. AND</label>
+                            <select id="q12" name="q12" class="matching-select">
+                                <option value="">Select function...</option>
+                               <option value="a">Adds one idea to another (เชื่อมความคิดเพิ่มเติม)</option>
+                                <option value="b">Shows contrast (แสดงความขัดแย้ง)</option>
+                                <option value="c">Shows result or effect (แสดงผลลัพธ์หรือผลกระทบ)</option>
+                            </select>
+                        </div>
+                        <!-- Q13 -->
+                        <div class="grid grid-cols-2 items-center gap-4">
+                            <label for="q13" class="font-semibold text-lg">13. NOR</label>
+                            <select id="q13" name="q13" class="matching-select">
+                                <option value="">Select function...</option>
+                                <option value="a">Unexpected contrast (ความขัดแย้งที่ไม่คาดคิด)</option>
+                                <option value="b">Offers a choice (เสนอทางเลือก)</option>
+                                <option value="c">Negative alternative (ทางเลือกที่เป็นด้านลบ)</option>
+                            </select>
+                        </div>
+                        <!-- Q14 -->
+                        <div class="grid grid-cols-2 items-center gap-4">
+                            <label for="q14" class="font-semibold text-lg">14. BUT</label>
+                            <select id="q14" name="q14" class="matching-select">
+                                <option value="">Select function...</option>
+                                <option value="a">Shows a reason or cause (เพราะว่า / เพื่อเหตุผล)</option>
+                                <option value="b">Shows contrast (แสดงความขัดแย้ง)</option>
+                                <option value="c">Shows result or effect (แสดงผลลัพธ์หรือผลกระทบ)</option>
+                            </select>
+                        </div>
+                        <!-- Q15 -->
+                        <div class="grid grid-cols-2 items-center gap-4">
+                            <label for="q15" class="font-semibold text-lg">15. OR</label>
+                            <select id="q15" name="q15" class="matching-select">
+                                <option value="">Select function...</option>
+                                <option value="a">Adds one idea to another (เชื่อมความคิดเพิ่มเติม)</option>
+                                <option value="b">Unexpected contrast (ความขัดแย้งที่ไม่คาดคิด)</option>
+                                <option value="c">Offers a choice (เสนอทางเลือก)</option>
+                            </select>
+                        </div>
+                     </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Context/Analysis -->
+            <div class="mb-8">
+                <h2 class="section-title">Part 4: Context / ตอนที่ 4: การใช้ในบริบท (5 Questions)</h2>
+                <p class="mb-4">Fill in the blanks with the correct FANBOYS conjunction. <br/>(เติมคำในช่องว่างโดยใช้คำสันธาน FANBOYS ที่ถูกต้อง)</p>
+                <!-- Q16 -->
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">16. I was hungry, ___ I ate a sandwich. <br/>(ฉันหิว ___ ฉันจึงกินแซนด์วิช)</p>
+                    <input type="radio" name="q16" id="q16a1" value="a"><label for="q16a1" class="option-label">yet</label>
+                    <input type="radio" name="q16" id="q16a2" value="b"><label for="q16a2" class="option-label">so</label>
+                    <input type="radio" name="q16" id="q16a3" value="c"><label for="q16a3" class="option-label">but</label>
+                </div>
+                <!-- Q17 -->
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">17. She wanted to go to the park, ___ it was raining. <br/>(เธออยากไปสวนสาธารณะ ___ ฝนตก)</p>
+                    <input type="radio" name="q17" id="q17a1" value="a"><label for="q17a1" class="option-label">but</label>
+                    <input type="radio" name="q17" id="q17a2" value="b"><label for="q17a2" class="option-label">and</label>
+                    <input type="radio" name="q17" id="q17a3" value="c"><label for="q17a3" class="option-label">for</label>
+                </div>
+                <!-- Q18 -->
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">18. He didn’t study, ___ did he do his homework. <br/>(เขาไม่ได้อ่านหนังสือ ___ และไม่ได้ทำการบ้าน)</p>
+                    <input type="radio" name="q18" id="q18a1" value="a"><label for="q18a1" class="option-label">or</label>
+                    <input type="radio" name="q18" id="q18a2" value="b"><label for="q18a2" class="option-label">so</label>
+                    <input type="radio" name="q18" id="q18a3" value="c"><label for="q18a3" class="option-label">nor</label>
+                </div>
+                <!-- Q19 -->
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">19. You can have cake ___ ice cream. <br/>(คุณสามารถกินเค้ก ___ ไอศกรีม)</p>
+                    <input type="radio" name="q19" id="q19a1" value="a"><label for="q19a1" class="option-label">or</label>
+                    <input type="radio" name="q19" id="q19a2" value="b"><label for="q19a2" class="option-label">yet</label>
+                    <input type="radio" name="q19" id="q19a3" value="c"><label for="q19a3" class="option-label">so</label>
+                </div>
+                <!-- Q20 -->
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">20. The sun was shining, ___ it was still cold. <br/>(พระอาทิตย์กำลังส่องแสง ___ อากาศก็ยังหนาวอยู่)</p>
+                    <input type="radio" name="q20" id="q20a1" value="a"><label for="q20a1" class="option-label">for</label>
+                    <input type="radio" name="q20" id="q20a2" value="b"><label for="q20a2" class="option-label">and</label>
+                    <input type="radio" name="q20" id="q20a3" value="c"><label for="q20a3" class="option-label">yet</label>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center mt-8">
+                <button type="submit" class="submit-btn">Submit Exam / ส่งข้อสอบ</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Results Container -->
+    <div id="results-container" class="quiz-container hidden">
+         <div class="report-card text-center">
+             <h1 class="text-4xl font-bold text-blue-800 mb-4">Quiz Complete! / ทำแบบทดสอบเสร็จแล้ว!</h1>
+             <p class="text-2xl font-semibold text-blue-600 mb-2">Your Score / คะแนนของคุณ:</p>
+             <p id="score" class="text-6xl font-bold text-blue-800 mb-8">0 / 20</p>
+
+             <div class="text-left grid md:grid-cols-2 gap-8">
+                 <!-- Strengths & Weaknesses -->
+                 <div>
+                    <h2 class="section-title">Analysis / ผลการวิเคราะห์</h2>
+                    <div id="strengths" class="mb-6">
+                        <h3 class="text-xl font-bold text-green-700 mb-2">✅ Strengths / จุดแข็ง</h3>
+                        <ul class="list-disc list-inside space-y-1 text-gray-700"></ul>
+                    </div>
+                    <div id="weaknesses">
+                        <h3 class="text-xl font-bold text-red-700 mb-2">⚠️ Weaknesses / จุดอ่อน</h3>
+                         <ul class="list-disc list-inside space-y-1 text-gray-700"></ul>
+                    </div>
+                 </div>
+
+                 <!-- Study Plan -->
+                 <div>
+                    <h2 class="section-title">3-Month Study Plan / แผนการเรียน 3 เดือน</h2>
+                    <div id="study-plan" class="space-y-4 text-gray-700">
+                        <!-- Plan will be generated by JS -->
+                    </div>
+                 </div>
+             </div>
+         </div>
+    </div>
+
+
+    <script>
+        const quizForm = document.getElementById('quiz-form');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const scoreEl = document.getElementById('score');
+        const timeEl = document.getElementById('time');
+        
+        const correctAnswers = {
+            q1: 'b', q2: 'c', q3: 'a', q4: 'b', q5: 'c',
+            q6: 'false', q7: 'true', q8: 'false', q9: 'false', q10: 'true',
+            q11: 'b', q12: 'a', q13: 'c', q14: 'b', q15: 'c',
+            q16: 'b', q17: 'a', q18: 'c', q19: 'a', q20: 'c'
+        };
+
+        const sectionQuestions = {
+            facts: ['q1', 'q2', 'q3', 'q4', 'q5'],
+            trueFalse: ['q6', 'q7', 'q8', 'q9', 'q10'],
+            matching: ['q11', 'q12', 'q13', 'q14', 'q15'],
+            context: ['q16', 'q17', 'q18', 'q19', 'q20']
+        };
+
+        // Timer
+        let timeLeft = 15 * 60; // 15 minutes in seconds
+        let timerInterval;
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timeEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 30) {
+                    document.getElementById('timer-container').style.backgroundColor = '#fee2e2';
+                    document.getElementById('timer-container').style.color = '#b91c1c';
+                     document.getElementById('timer-container').style.borderColor = '#fca5a5';
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    calculateScore();
+                }
+            }, 1000);
+        }
+
+        function calculateScore() {
+            clearInterval(timerInterval);
+            const formData = new FormData(quizForm);
+            let score = 0;
+            const userAnswers = {};
+            const sectionScores = { facts: 0, trueFalse: 0, matching: 0, context: 0 };
+
+            for (let i = 1; i <= 20; i++) {
+                const question = `q${i}`;
+                const userAnswer = formData.get(question);
+                userAnswers[question] = userAnswer;
+                if (userAnswer === correctAnswers[question]) {
+                    score++;
+                    if (sectionQuestions.facts.includes(question)) sectionScores.facts++;
+                    if (sectionQuestions.trueFalse.includes(question)) sectionScores.trueFalse++;
+                    if (sectionQuestions.matching.includes(question)) sectionScores.matching++;
+                    if (sectionQuestions.context.includes(question)) sectionScores.context++;
+                }
+            }
+            
+            displayResults(score, sectionScores);
+        }
+
+        function displayResults(score, sectionScores) {
+            quizContainer.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+            scoreEl.textContent = `${score} / 20`;
+            
+            const strengthsList = document.querySelector('#strengths ul');
+            const weaknessesList = document.querySelector('#weaknesses ul');
+            strengthsList.innerHTML = '';
+            weaknessesList.innerHTML = '';
+
+            const sectionNames = {
+                facts: "Understanding Facts / ความเข้าใจพื้นฐาน",
+                trueFalse: "Identifying Functions / การระบุหน้าที่ของคำ",
+                matching: "Matching Definitions / การจับคู่คำนิยาม",
+                context: "Using in Context / การใช้ในบริบท"
+            };
+            
+            let weakAreas = [];
+
+            for (const section in sectionScores) {
+                const percentage = (sectionScores[section] / 5) * 100;
+                const li = document.createElement('li');
+                li.textContent = `${sectionNames[section]} (${sectionScores[section]}/5)`;
+
+                if (percentage >= 80) {
+                    strengthsList.appendChild(li);
+                } else if (percentage < 60) {
+                    weaknessesList.appendChild(li);
+                    weakAreas.push(section);
+                } else {
+                     const liWeak = document.createElement('li');
+                     liWeak.textContent = `${sectionNames[section]} - Needs some review. (ควรทบทวนเพิ่มเติม)`;
+                     weaknessesList.appendChild(liWeak);
+                     weakAreas.push(section);
+                }
+            }
+
+            if (strengthsList.children.length === 0) {
+                 strengthsList.innerHTML = '<li>Keep practicing to build your strengths! (ฝึกฝนต่อไปเพื่อสร้างจุดแข็งนะ!)</li>';
+            }
+             if (weaknessesList.children.length === 0) {
+                 weaknessesList.innerHTML = '<li>Excellent work! No major weaknesses found. (ยอดเยี่ยมมาก! ไม่พบจุดอ่อนที่สำคัญ)</li>';
+            }
+
+            generateStudyPlan(weakAreas);
+        }
+        
+        function generateStudyPlan(weakAreas) {
+            const planContainer = document.getElementById('study-plan');
+            let planHTML = '';
+
+            planHTML += `<div class="mb-4">
+                <h4 class="font-bold text-blue-700">📅 Month 1: Review the Basics / เดือนที่ 1: ทบทวนพื้นฐาน</h4>
+                <p>Focus on understanding the core meaning of each FANBOYS conjunction. Create flashcards with the word on one side and the meaning/example in English and Thai on the other. <br/>(เน้นทำความเข้าใจความหมายหลักของคำสันธาน FANBOYS แต่ละตัว ทำแฟลชการ์ดโดยมีคำศัพท์อยู่ด้านหนึ่ง และความหมาย/ตัวอย่างเป็นภาษาอังกฤษและไทยอยู่อีกด้านหนึ่ง)</p>`;
+                
+            if(weakAreas.includes('facts') || weakAreas.includes('trueFalse') || weakAreas.includes('matching')){
+                planHTML += `<p class="mt-1 text-sm text-red-600"><strong>Focus Area:</strong> Review the lesson notes carefully, especially the definitions. (<strong>จุดที่ต้องเน้น:</strong> ทบทวนบทเรียนอย่างละเอียด โดยเฉพาะคำจำกัดความ)</p>`;
+            }
+             planHTML += `</div>`;
+            
+            planHTML += `<div class="mb-4">
+                <h4 class="font-bold text-blue-700">📅 Month 2: Practice with Sentences / เดือนที่ 2: ฝึกฝนกับประโยค</h4>
+                <p>Complete fill-in-the-blank exercises. Try to write 5-10 of your own sentences each week using different FANBOYS. <br/>(ทำแบบฝึกหัดเติมคำในช่องว่าง พยายามเขียนประโยคของคุณเอง 5-10 ประโยคในแต่ละสัปดาห์โดยใช้ FANBOYS ที่แตกต่างกัน)</p>`;
+                
+            if(weakAreas.includes('context')){
+                planHTML += `<p class="mt-1 text-sm text-red-600"><strong>Focus Area:</strong> Find online worksheets for FANBOYS and practice choosing the right word for the context. (<strong>จุดที่ต้องเน้น:</strong> หาแบบฝึกหัดออนไลน์เกี่ยวกับ FANBOYS และฝึกเลือกคำที่เหมาะสมกับบริบท)</p>`;
+            }
+             planHTML += `</div>`;
+
+             planHTML += `<div>
+                <h4 class="font-bold text-blue-700">📅 Month 3: Application / เดือนที่ 3: การนำไปใช้</h4>
+                <p>Read short stories or articles in English and highlight where FANBOYS are used. Write a short paragraph (3-5 sentences) every few days about your day, and try to use at least two FANBOYS conjunctions. <br/>(อ่านเรื่องสั้นหรือบทความภาษาอังกฤษและขีดเส้นใต้คำสันธาน FANBOYS ที่ใช้ เขียนย่อหน้าสั้นๆ (3-5 ประโยค) ทุกๆ สองสามวันเกี่ยวกับวันของคุณ และพยายามใช้คำสันธาน FANBOYS อย่างน้อยสองคำ)</p>
+             </div>`;
+
+            planContainer.innerHTML = planHTML;
+        }
+
+        quizForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            calculateScore();
+        });
+
+        // Start timer when page loads
+        window.onload = startTimer;
+    </script>
+</body>
+</html>
